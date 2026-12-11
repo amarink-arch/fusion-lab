@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ห้องทดลองหลอมการ์ด · FUSION LAB</title>
+<meta name="claude:search" content="เกมการ์ดแฟนตาซีโทนม่วงทอง ให้นักเรียนหลอมการ์ดรากศัพท์เป็นคำสมาสและคำสนธิ มีโหมดฝึกเดี่ยวแบบด่านและโหมดแข่งทีมหน้าห้อง เป็นเกมอุ่นเครื่องก่อนเล่นการ์ดเกม FUSION DUEL">
+<meta name="description" content="เกมฝึกหลอมรากศัพท์เป็นคำสมาส คำสนธิ ด้วยการ์ดชุดเดียวกับ SAMAS CODEBREAKERS: FUSION DUEL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* โทนเดียวกับ FUSION DUEL: ม่วงเข้ม ทองหรู แฟนตาซีไทย */
+:root{--ink:#0b0420;--deep:#170a33;--pur:#3a1f6e;--pur2:#5b34a3;--gold:#f3c969;--gold2:#c8942f;--cream:#fff4dc;--blue:#3d8bff;--red:#ff4d6d;--ok:#4ee0a0;--bad:#ff6b6b;--card-r:.686}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--cream);font-family:Mitr,Sarabun,sans-serif;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 35%,rgba(11,4,32,.15),rgba(11,4,32,.82) 75%),var(--bgimg,none) center/cover no-repeat,linear-gradient(#1a0b3a,#0b0420)}
+button{font-family:inherit;cursor:pointer;color:inherit}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;overflow:auto}
+.hide{display:none!important}
+.logo{font-family:"Cinzel Decorative",serif;letter-spacing:.04em;background:linear-gradient(#fff3c4,#f3c969 45%,#b47a22);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #3b1d00) drop-shadow(0 0 18px rgba(243,201,105,.35));text-align:center;margin:0}
+.sub{color:#d9c8ff;text-align:center;margin:.3em 0}
+.panel{background:linear-gradient(180deg,rgba(58,31,110,.78),rgba(23,10,51,.86));border:1.5px solid rgba(243,201,105,.55);border-radius:16px;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.45),inset 0 0 22px rgba(243,201,105,.08)}
+.btn{border:1.5px solid var(--gold);background:linear-gradient(180deg,#6b3fc0,#3a1f6e);border-radius:12px;padding:.65em 1.1em;font-size:1rem;font-weight:500;box-shadow:0 3px 0 #1a0b3a,0 0 14px rgba(243,201,105,.2);transition:transform .08s}
+.btn:active{transform:translateY(2px)}
+.btn.gold{background:linear-gradient(180deg,#ffe08a,#d39a32);color:#2a1300;border-color:#fff1bf}
+.btn.ghost{background:rgba(23,10,51,.6)}
+.btn:disabled{opacity:.45;cursor:default}
+.topbar{display:flex;align-items:center;gap:.5em;padding:.6em .8em;flex-wrap:wrap}
+.topbar .sp{flex:1}
+.chip{display:inline-block;padding:.12em .6em;border-radius:99px;font-size:.85em;border:1px solid rgba(243,201,105,.6);background:rgba(23,10,51,.7)}
+.chip.samas{border-color:#7fd1ff;color:#bfe8ff}.chip.sandhi{border-color:#ffb3e0;color:#ffd6ef}
+
+/* ---------- หน้าแรก ---------- */
+#home{align-items:center;justify-content:center;padding:1.2em;gap:.8em;text-align:center}
+#home .logo{font-size:clamp(1.6rem,5.2vw,3.2rem);line-height:1.1}
+#home .th{font-size:clamp(1.3rem,3.6vw,2.1rem);font-weight:600;color:var(--gold);text-shadow:0 2px 0 #2a1300}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8em;width:min(760px,100%);margin-top:.6em}
+.mitem{display:flex;gap:.8em;align-items:center;text-align:left;padding:1em;font-size:1rem}
+.mitem b{display:block;font-size:1.1em;color:var(--gold)}
+.mitem small{color:#d9c8ff}
+.mitem .ic{font-size:2em}
+.fan{display:flex;justify-content:center;height:clamp(90px,17vh,150px);margin-bottom:.2em}
+.fan img{height:100%;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.6);margin:0 -14px;transform-origin:50% 120%}
+.duel-link{color:var(--gold);font-size:.95em}
+
+/* ---------- แผนที่ด่าน ---------- */
+#map{padding:0 0 1.5em}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.9em;width:min(980px,94%);margin:.4em auto}
+.stage{padding:1em;text-align:left;font-size:1rem;position:relative}
+.stage h3{margin:.1em 0;color:var(--gold);font-weight:600}
+.stage p{margin:.2em 0;color:#d9c8ff;font-size:.92em}
+.stars{color:var(--gold);letter-spacing:.1em}
+.stage.locked{opacity:.55}
+.prog{height:8px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:.5em}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#f3c969,#ffefb0)}
+.gatebox{width:min(980px,94%);margin:.6em auto;padding:1em;display:flex;gap:1em;align-items:center;flex-wrap:wrap}
+.gatebox .t{flex:1;min-width:220px}
+
+/* ---------- การ์ด ---------- */
+.card{position:relative;aspect-ratio:420/612;border-radius:9px;overflow:hidden;background:#2a1650;border:0;padding:0;box-shadow:0 4px 12px rgba(0,0,0,.55);transition:transform .15s,box-shadow .15s,opacity .2s}
+.card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.card .fb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6%;background:linear-gradient(#4a2a86,#24124a);border:2px solid #8a63d2;border-radius:9px;text-align:center}
+.card .fb b{font-size:1.25em;color:#fff}.card .fb span{font-size:.8em;color:#e8dcff;margin-top:.3em}
+.card.has-img .fb{display:none}
+.card.magic .fb{background:linear-gradient(#7a2f6e,#2b0f3a);border-color:#ff9ad5}
+button.card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.6),0 0 0 2px var(--gold)}
+.card.used{opacity:.22;pointer-events:none}
+.card .tag{position:absolute;left:4px;top:4px;background:rgba(11,4,32,.8);border-radius:6px;font-size:.7em;padding:0 .35em;color:var(--gold)}
+
+/* ---------- จอเล่น ---------- */
+#play{overflow:hidden}
+.pwrap{flex:1;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr;gap:.6em;padding:0 .8em .8em;min-height:0}
+.clue{padding:.7em 1em;text-align:center}
+.clue .lab{color:#d9c8ff;font-size:.9em}
+.clue .q{font-size:clamp(1.15rem,3.2vw,2rem);font-weight:600;color:#fff;margin:.15em 0;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.timer{height:7px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:.4em}
+.timer i{display:block;height:100%;background:linear-gradient(90deg,#4ee0a0,#f3c969);transition:width .25s linear}
+.timer.warn i{background:linear-gradient(90deg,#ff6b6b,#ffb36b)}
+.altar{position:relative;padding:.6em .8em .4em;display:flex;flex-direction:column;align-items:center;gap:.5em}
+.altar .row{display:flex;align-items:center;justify-content:center;gap:clamp(.3em,1.2vw,.9em)}
+.slot{width:clamp(60px,13vh,130px);aspect-ratio:420/612;border-radius:10px;border:2px dashed rgba(243,201,105,.65);background:rgba(11,4,32,.45);display:flex;align-items:center;justify-content:center;color:rgba(243,201,105,.8);font-size:.8em;text-align:center;padding:4px;position:relative}
+.slot.m{border-color:rgba(255,154,213,.7);color:#ffc4e6}
+.slot>.card{position:absolute;inset:-2px;width:calc(100% + 4px)}
+.plus{font-size:clamp(1.4rem,4vw,2.4rem);color:var(--gold);font-weight:600}
+.slot .n{position:absolute;bottom:-1.35em;left:0;right:0;font-size:.85em;color:#d9c8ff}
+.acts{display:flex;gap:.5em;flex-wrap:wrap;justify-content:center;margin-top:.9em}
+.fb-msg{min-height:1.5em;text-align:center;font-size:1.02em}
+.fb-msg.ok{color:var(--ok)}.fb-msg.bad{color:var(--bad)}
+.hand{min-height:0;overflow:auto;padding:.7em}
+.hand h4{margin:0 0 .4em;font-weight:500;color:#d9c8ff;font-size:.9em}
+.hand{--cw:clamp(54px,min(15vh,8vw),130px)}
+#play.team .hand{--cw:clamp(50px,min(9.5vh,5.3vw),112px)}
+.hrow{display:flex;gap:.6em 1.4em;align-items:flex-start;flex-wrap:wrap}
+.mcol{padding-left:1.2em;border-left:1px dashed rgba(255,154,213,.4)}
+.hgrid,.mgrid{display:flex;flex-wrap:wrap;gap:.5em}
+.hc{width:var(--cw);flex:none;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:stretch;gap:.15em;transition:opacity .2s}
+.hc .card{display:block;width:100%;font-size:clamp(.62rem,calc(var(--cw)/6.4),1rem)}
+.hc:hover .card{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.6),0 0 0 2px var(--gold)}
+.hc .cap{font-size:clamp(.82rem,calc(var(--cw)/5.2),1.25rem);font-weight:600;line-height:1.15;text-align:center;color:#fff;text-shadow:0 1px 0 #000}
+.hc.m .cap{color:#ffd6ef;font-size:clamp(.7rem,calc(var(--cw)/6.6),1.05rem)}
+.hc.used{opacity:.22;pointer-events:none}
+.hc:disabled{cursor:default}
+.forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em;width:min(560px,100%)}
+.forms .btn{font-size:clamp(1.05rem,2.6vw,1.6rem);padding:.55em .4em}
+.forms .btn.right{background:linear-gradient(180deg,#38c98a,#167a52);border-color:#b8ffe0}
+.forms .btn.wrong{background:linear-gradient(180deg,#e25c6b,#8c1f30);border-color:#ffc0c8}
+.hearts{font-size:1.2em;letter-spacing:.08em}
+.altar.fusing .slot>.card{animation:pull .7s ease-in forwards}
+.altar.fusing::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(#fff,#f3c969 40%,rgba(243,201,105,0) 70%);animation:burst .75s ease-out forwards;pointer-events:none}
+@keyframes pull{to{transform:scale(.6);filter:brightness(2.4) blur(1px);opacity:.1}}
+@keyframes burst{0%{width:10px;height:10px;opacity:1}100%{width:520px;height:520px;opacity:0}}
+.shake{animation:shk .4s}
+@keyframes shk{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+
+/* ---------- โหมดทีม (จอโปรเจกเตอร์) ---------- */
+#play.team .pwrap{grid-template-columns:minmax(110px,12.5vw) 1fr minmax(110px,12.5vw);grid-template-rows:auto auto 1fr}
+#play.team .tcol{grid-row:1/4;display:flex;flex-direction:column;gap:.5em;padding:.6em;align-items:stretch}
+#play.team .clue,#play.team .altar,#play.team .hand{grid-column:2}
+#play.team .tcol.A{grid-column:1}#play.team .tcol.B{grid-column:3}
+.tcol h3{margin:0;text-align:center;font-size:clamp(1rem,1.8vw,1.5rem)}
+.tcol.A{border-color:#7fb3ff}.tcol.B{border-color:#ff8fa3}
+.tcol.A h3{color:#9cc4ff}.tcol.B h3{color:#ff9fb2}
+.tcol.turn{box-shadow:0 0 0 3px var(--gold),0 0 32px rgba(243,201,105,.55)}
+.tcol .score{text-align:center;font-size:clamp(1.4rem,3vw,2.6rem);font-weight:600}
+.zone{display:grid;grid-template-columns:1fr 1fr;gap:.4em}
+.zslot{aspect-ratio:460/641;border-radius:8px;border:1.5px dashed rgba(255,255,255,.3);background:rgba(0,0,0,.25);overflow:hidden}
+.zslot img{width:100%;height:100%;object-fit:cover;display:block}
+.zslot .fb2{display:flex;height:100%;align-items:center;justify-content:center;font-size:.8em;text-align:center;background:#3a1f6e}
+.turnbadge{text-align:center;font-size:.9em;color:var(--gold);min-height:1.3em}
+.banner{position:fixed;left:50%;top:42%;transform:translate(-50%,0);z-index:30;padding:.6em 1.4em;font-size:clamp(1.1rem,3vw,2rem);font-weight:600;text-align:center;pointer-events:none;animation:bn 2.2s forwards}
+@keyframes bn{0%{opacity:0;transform:translate(-50%,-20px) scale(.9)}12%{opacity:1;transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0}}
+
+/* ---------- ป๊อปอัป ---------- */
+.ov{position:fixed;inset:0;z-index:20;background:rgba(6,2,18,.82);display:flex;align-items:center;justify-content:center;padding:1em;overflow:auto}
+.dlg{width:min(860px,100%);padding:1.2em;max-height:100%;overflow:auto}
+.reveal{display:flex;gap:1.2em;align-items:center;flex-wrap:wrap;justify-content:center}
+.bigcard{width:clamp(180px,30vh,300px);aspect-ratio:460/641;perspective:900px}
+.bigcard .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:flip 1s cubic-bezier(.2,.8,.2,1) forwards}
+.bigcard .face,.bigcard .back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;overflow:hidden;box-shadow:0 0 40px rgba(243,201,105,.55)}
+.bigcard .face img{width:100%;height:100%;object-fit:cover}
+.bigcard .face .fb2{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;background:linear-gradient(#5b34a3,#1a0b3a);font-size:1.6em;font-weight:600;border:3px solid var(--gold);border-radius:12px}
+.bigcard .back{transform:rotateY(180deg);background:repeating-linear-gradient(45deg,#3a1f6e 0 10px,#2a1650 10px 20px);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Cinzel Decorative";color:var(--gold);font-size:1.4em}
+@keyframes flip{0%{transform:rotateY(180deg) scale(.6)}60%{transform:rotateY(-12deg) scale(1.05)}100%{transform:rotateY(0) scale(1)}}
+.rinfo{flex:1;min-width:240px}
+.rinfo h2{margin:.1em 0;font-size:clamp(1.8rem,5vw,3rem);color:var(--gold);text-shadow:0 2px 0 #2a1300}
+.rinfo .rd{color:#d9c8ff}
+.rinfo .eq{font-size:1.15em;margin:.5em 0;padding:.5em .7em;border-radius:10px;background:rgba(11,4,32,.55);border:1px solid rgba(243,201,105,.35)}
+.rinfo .fx{color:#ffd6ef;font-size:.95em}
+.coll{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.6em}
+.coll .it{text-align:center;font-size:.85em}
+.coll .it .im{aspect-ratio:460/641;border-radius:8px;overflow:hidden;background:#1d0e3d;border:1px solid rgba(243,201,105,.3)}
+.coll .it .im img{width:100%;height:100%;object-fit:cover}
+.coll .it.lock .im{display:flex;align-items:center;justify-content:center;font-size:2em;color:rgba(243,201,105,.4)}
+.setup label{display:flex;gap:.5em;align-items:center;margin:.35em 0;font-size:1.05em}
+.setup input[type=text]{font:inherit;padding:.4em .6em;border-radius:8px;border:1px solid var(--gold);background:#1a0b3a;color:#fff;width:100%}
+.setup input[type=checkbox]{width:1.2em;height:1.2em;accent-color:#f3c969}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.8em}
+.cert{text-align:center;padding:1.4em;border:3px double var(--gold)}
+.cert h2{color:var(--gold);margin:.2em 0}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:40;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#mute{position:fixed;right:.6em;bottom:.6em;z-index:25;border-radius:50%;width:44px;height:44px;padding:0;font-size:1.2em}
+
+/* จอแนวตั้ง (มือถือ) */
+@media (max-aspect-ratio:1/1){
+  .pwrap{gap:.45em;padding:0 .5em .5em}
+  #play{overflow:auto}
+  .pwrap{display:flex;flex-direction:column}
+  .hand{overflow:visible;--cw:calc((100vw - 4.2em) / 5.3)}
+  #play.team .hand{--cw:calc((100vw - 4.2em) / 5.3)}
+  .mcol{padding-left:0;border-left:0;border-top:1px dashed rgba(255,154,213,.4);padding-top:.4em;width:100%}
+  .slot{width:clamp(66px,21vw,110px)}
+  .hearts{font-size:1em}
+  #play.team .pwrap{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto}
+  #play.team .tcol{grid-row:1!important}
+  #play.team .tcol.A{grid-column:1!important}#play.team .tcol.B{grid-column:2!important}
+  #play.team .clue,#play.team .altar,#play.team .hand{grid-column:1/3!important}
+  #play.team .zone{grid-template-columns:repeat(4,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- หน้าแรก -->
+<section id="home" class="scr">
+  <div class="fan" id="fan"></div>
+  <h1 class="logo">FUSION LAB</h1>
+  <div class="th">ห้องทดลองหลอมการ์ด</div>
+  <p class="sub">หลอมรากศัพท์ให้เป็นคำสมาส–คำสนธิ ฝึกมือก่อนลงสนาม <b>SAMAS CODEBREAKERS: FUSION DUEL</b></p>
+  <div class="menu">
+    <button class="panel mitem" id="goSolo"><span class="ic">⚗️</span><span><b>โหมดฝึกเดี่ยว</b><small>เล่นคนละเครื่อง ผ่านด่านสมาส สระ พยัญชนะ นิคหิตสนธิ เก็บการ์ดให้ครบ</small></span></button>
+    <button class="panel mitem" id="goTeam"><span class="ic">🖥</span><span><b>โหมดหน้าห้อง ทีม A ปะทะ ทีม B</b><small>เปิดบนจอโปรเจกเตอร์ แข่งหลอมการ์ด ใครอัญเชิญครบ 4 ใบชนะ</small></span></button>
+    <button class="panel mitem" id="goColl"><span class="ic">📖</span><span><b>คลังการ์ดที่หลอมได้</b><small>ดูการ์ด Extra ที่ปลดล็อกแล้ว พร้อมคำอ่านและความหมาย</small></span></button>
+    <button class="panel mitem" id="goHow"><span class="ic">📜</span><span><b>วิธีเล่น</b><small>หลอมการ์ดอย่างไร ต่างจากสนามดวลจริงตรงไหน</small></span></button>
+  </div>
+  <p><a class="duel-link" id="duelLink1" target="_blank" rel="noopener">⚔ ไปที่สนาม FUSION DUEL</a></p>
+</section>
+
+<!-- แผนที่ด่าน (เดี่ยว) -->
+<section id="map" class="scr hide">
+  <div class="topbar"><button class="btn ghost" data-home>← หน้าแรก</button><span class="sp"></span><span class="chip" id="collCount"></span></div>
+  <h2 class="logo" style="font-size:clamp(1.4rem,4vw,2.4rem)">LAB MAP</h2>
+  <p class="sub">ผ่านด่าน 1–4 เพื่อปลดล็อกด่านบอสและใบอนุญาตลงสนามดวล</p>
+  <div class="stages" id="stages"></div>
+  <div class="panel gatebox" id="gatebox"></div>
+</section>
+
+<!-- จอเล่น -->
+<section id="play" class="scr hide">
+  <div class="topbar">
+    <button class="btn ghost" id="quit">✕ ออก</button>
+    <span class="chip" id="stName"></span>
+    <span class="sp"></span>
+    <span class="hearts" id="hearts"></span>
+    <span class="chip" id="roundNo"></span>
+  </div>
+  <div class="pwrap">
+    <div class="panel tcol A hide" id="tA"><h3 id="tAn">ทีม A</h3><div class="score" id="tAs">0/4</div><div class="zone" id="tAz"></div><div class="turnbadge" id="tAt"></div></div>
+    <div class="panel clue">
+      <div class="lab" id="clueLab">โจทย์: หลอมคำที่มีความหมายว่า</div>
+      <div class="q" id="clueQ"></div>
+      <div id="clueT"></div>
+      <div class="timer hide" id="timer"><i></i></div>
+    </div>
+    <div class="panel altar" id="altar"></div>
+    <div class="panel hand" id="hand">
+      <div class="hrow"><div class="hcol"><h4>รากศัพท์ในมือ <span style="opacity:.7">· แตะเพื่อวางบนแท่น</span></h4><div class="hgrid" id="hgrid"></div></div>
+      <div class="hcol mcol"><h4>การ์ดเวทสนธิ <span style="opacity:.7">· เฉพาะคำสนธิ</span></h4><div class="mgrid" id="mgrid"></div></div></div>
+    </div>
+    <div class="panel tcol B hide" id="tB"><h3 id="tBn">ทีม B</h3><div class="score" id="tBs">0/4</div><div class="zone" id="tBz"></div><div class="turnbadge" id="tBt"></div></div>
+  </div>
+</section>
+
+<div class="ov hide" id="ov"><div class="panel dlg" id="dlg"></div></div>
+<button class="btn ghost" id="mute" title="เปิด/ปิดเสียง">🔊</button>
+
+<script>
+/* =========================================================
+   1) ข้อมูลการ์ด (ชุดเดียวกับ FUSION DUEL)
+   ========================================================= */
+const BASE="https://amarinkhaengkhetkan-boop.github.io/Samas-fusion-duel/";
+const DUEL_URL=BASE;
+document.body.style.setProperty("--bgimg",`url("${BASE}assets/bg/gate-43.jpg")`);
+
+// [id, ชื่อ, ความหมาย]
+const ROOT_RAW=[["R01","อุทก","น้ำ"],["R02","ภัย","อันตราย ความน่ากลัว"],["R03","อัคคี","ไฟ"],["R04","วาต","ลม"],["R05","วิทยา","ความรู้"],["R06","ศาสตร์","วิชา ระบบความรู้"],["R07","ชีว","ชีวิต"],["R08","จิต","ใจ"],["R09","ภูมิ","แผ่นดิน พื้นที่"],["R10","ธรรม","ความดี หลักความประพฤติ"],["R11","คุณ","ความดีงาม"],["R12","จริย","ความประพฤติ"],["R13","มหา","ใหญ่ ยิ่งใหญ่"],["R14","อรรณพ","ทะเล มหาสมุทร"],["R15","นร","คน มนุษย์"],["R16","อินทร์","ผู้เป็นใหญ่"],["R17","เทว","เทวดา"],["R18","คช","ช้าง"],["R19","สุริย","ดวงอาทิตย์"],["R20","อุปราคา","การบดบัง"],["R21","ราม","พระราม"],["R22","อีศวร","ผู้เป็นใหญ่ ผู้เป็นเจ้า"],["R23","อุทัย","การขึ้น การเกิดขึ้น"],["R24","จันทร","ดวงจันทร์"],["R25","อัศจรรย์","น่าพิศวง"],["R26","โอฬาร","ใหญ่โต ยิ่งใหญ่"],["R27","นิสฺ","ออกจาก ปราศจาก"],["R28","สํ","ร่วมกัน พร้อมกัน"],["R29","คม","การไป"],["R41","หาร","การพรากออก การทำลาย"],["R42","อาคม","การมาถึง"],["R43","จร","เที่ยวไป เดินไป"],["R49","ทุสฺ","ชั่ว ร้าย ไม่ดี"],["R50","ชน","คน ผู้คน"],["R51","โทษ","ความผิด"],["R52","ลักษณ์","ลักษณะ"],["R53","ยศ","เกียรติยศ"],["R54","ขาร","การปรุงแต่ง"]];
+const ROOTS={};for(const[id,n,m]of ROOT_RAW)ROOTS[n]={id,n,m,img:`${BASE}assets/roots/${id}.jpg`};
+
+const MAGIC={vowel:{id:"M01",n:"สระสนธิ",img:BASE+"assets/magic/M01.jpg"},cons:{id:"M02",n:"พยัญชนะสนธิ",img:BASE+"assets/magic/M02.jpg"},nik:{id:"M03",n:"นิคหิตสนธิ",img:BASE+"assets/magic/M03.jpg"}};
+const MKEYS=["vowel","cons","nik"];
+
+// [id, คำ, ราก1, ราก2, เวท(null=สมาส), คำอ่าน, ความหมาย, การเปลี่ยนรูป, ชื่อพลังการ์ด, ตัวลวง 3 ตัว]
+const CARD_RAW=[
+["C01","อุทกภัย","อุทก","ภัย",null,"อุ-ทก-กะ-ไพ","ภัยจากน้ำ เช่น น้ำท่วม","","กระแสน้ำกวาดล้าง",["อุทกะภัย","ภัยอุทก","อุทภัย"]],
+["C02","อัคคีภัย","อัคคี","ภัย",null,"อัก-คี-ไพ","ภัยจากไฟ ไฟไหม้","","เพลิงผลาญ",["อัคคิภัย","ภัยอัคคี","อัคคีไภย"]],
+["C03","วาตภัย","วาต","ภัย",null,"วา-ตะ-ไพ","ภัยจากลม เช่น พายุ","","พายุพัดพา",["วาตะภัย","ภัยวาต","วาตาภัย"]],
+["C04","วิทยาศาสตร์","วิทยา","ศาสตร์",null,"วิด-ทะ-ยา-สาด","วิชาความรู้ที่ได้จากการสังเกตและทดลองอย่างมีระบบ","","แสวงความรู้",["วิทยศาสตร์","ศาสตร์วิทยา","วิทยาสาตร์"]],
+["C05","ชีววิทยา","ชีว","วิทยา",null,"ชี-วะ-วิด-ทะ-ยา","วิชาว่าด้วยสิ่งมีชีวิต","","ฟื้นคืนชีวิต",["ชีวะวิทยา","วิทยาชีว","ชีวาวิทยา"]],
+["C06","จิตวิทยา","จิต","วิทยา",null,"จิด-ตะ-วิด-ทะ-ยา","วิชาว่าด้วยจิตใจและพฤติกรรม","","อ่านใจ",["จิตตวิทยา","วิทยาจิต","จิตะวิทยา"]],
+["C07","ภูมิศาสตร์","ภูมิ","ศาสตร์",null,"พู-มิ-สาด","วิชาว่าด้วยแผ่นดินและลักษณะพื้นที่","","สำรวจแผ่นดิน",["ภูมศาสตร์","ศาสตร์ภูมิ","ภูมีศาสตร์"]],
+["C08","คุณธรรม","คุณ","ธรรม",null,"คุน-นะ-ทำ","สภาพคุณงามความดี","","เกราะแห่งคุณธรรม",["คุณะธรรม","ธรรมคุณ","คุณาธรรม"]],
+["C09","จริยธรรม","จริย","ธรรม",null,"จะ-ริ-ยะ-ทำ","ธรรมที่เป็นข้อประพฤติปฏิบัติ","","หลักแห่งความถูกต้อง",["จริยาธรรม","ธรรมจริย","จริยะธรรม"]],
+["C10","มหาภัย","มหา","ภัย",null,"มะ-หา-ไพ","ภัยใหญ่หลวง","","มหาวิบัติ",["มหภัย","ภัยมหา","มหัยภัย"]],
+["C11","มหาคช","มหา","คช",null,"มะ-หา-คด","ช้างใหญ่","","ปราการคชสาร",["มหคช","คชมหา","มเหคช"]],
+["C12","มหรรณพ","มหา","อรรณพ","vowel","มะ-หัน-นบ","ห้วงน้ำใหญ่ ทะเล มหาสมุทร","อา + อะ → อะ","คลื่นมหาสมุทร",["มหาอรรณพ","มหารรณพ","มโหรรณพ"]],
+["C13","นรินทร์","นร","อินทร์","vowel","นะ-ริน","ผู้เป็นใหญ่ในหมู่คน คือพระราชา","อะ + อิ → อิ","อำนาจมนุษยราช",["นรอินทร์","นรรินทร์","นรอินทร"]],
+["C14","เทวินทร์","เทว","อินทร์","vowel","เท-วิน","ผู้เป็นใหญ่ในหมู่เทวดา คือพระอินทร์","อะ + อิ → อิ","บัญชาเทวราช",["เทวอินทร์","เทวรินทร์","เทวาอินทร์"]],
+["C15","คชินทร์","คช","อินทร์","vowel","คะ-ชิน","ช้างที่เป็นใหญ่ พญาช้าง","อะ + อิ → อิ","เกราะราชาคชสาร",["คชอินทร์","คชรินทร์","คชาอินทร์"]],
+["C17","ราเมศวร","ราม","อีศวร","vowel","รา-เมด-สวน","พระรามผู้เป็นเจ้า","อะ + อี → เอ","ราชันบัญชาสวรรค์",["รามอีศวร","รามีศวร","ราโมศวร"]],
+["C18","นเรศวร","นร","อีศวร","vowel","นะ-เรด-สวน","ผู้เป็นใหญ่ในหมู่คน พระราชา","อะ + อี → เอ","พระบัญชาแห่งราชัน",["นรอีศวร","นรีศวร","นโรศวร"]],
+["C19","สุริโยทัย","สุริย","อุทัย","vowel","สุ-ริ-โย-ไท","ดวงอาทิตย์ขึ้น","อะ + อุ → โอ","รุ่งอรุณแห่งโชคชะตา",["สุริยอุทัย","สุริยะอุทัย","สุริยุทัย"]],
+["C20","จันทรุปราคา","จันทร","อุปราคา","vowel","จัน-ทฺรุ-ปะ-รา-คา","จันทรคราส ดวงจันทร์ถูกบดบัง","อะ + อุ → อุ","จันทราบัญชาชะตา",["จันทรอุปราคา","จันทโรปราคา","จันทราปราคา"]],
+["C21","สุริยุปราคา","สุริย","อุปราคา","vowel","สุ-ริ-ยุ-ปะ-รา-คา","สุริยคราส ดวงอาทิตย์ถูกบดบัง","อะ + อุ → อุ","สุริยคราสผนึกเวท",["สุริยอุปราคา","สุริโยปราคา","สุริยาปราคา"]],
+["C22","มหัศจรรย์","มหา","อัศจรรย์","vowel","มะ-หัด-สะ-จัน","น่าพิศวงอย่างยิ่ง","อา + อะ → อะ","ปาฏิหาริย์พลิกชะตา",["มหาอัศจรรย์","มหาศจรรย์","มโหศจรรย์"]],
+["C23","มโหฬาร","มหา","โอฬาร","vowel","มะ-โห-ลาน","ใหญ่โตยิ่ง","อา + โอ → โอ","มหาสมบัติแห่งฟ้า",["มหาโอฬาร","มหาฬาร","มโหโอฬาร"]],
+["C24","นิรภัย","นิสฺ","ภัย","cons","นิ-ระ-ไพ","ปราศจากภัย ปลอดภัย","ส → ร","มหาทัณฑ์สะท้อนภัย",["นิสภัย","นิภัย","นิสสภัย"]],
+["C31","ทรชน","ทุสฺ","ชน","cons","ทอ-ระ-ชน","คนชั่ว คนร้าย","ส → ร","มหาทัณฑ์ล้างพิภพ",["ทุสชน","ทุชชน","ทรสชน"]],
+["C32","นิรโทษ","นิสฺ","โทษ","cons","นิ-ระ-โทด","ปราศจากโทษ การยกโทษ","ส → ร","พิพากษาไร้ปรานี",["นิสโทษ","นิโทษ","นิสสโทษ"]],
+["C33","ทรลักษณ์","ทุสฺ","ลักษณ์","cons","ทอ-ระ-ลัก","ลักษณะไม่ดี รูปร่างอัปลักษณ์","ส → ร","ตรามรณะ",["ทุสลักษณ์","ทุลักษณ์","ทรสลักษณ์"]],
+["C34","ทรยศ","ทุสฺ","ยศ","cons","ทอ-ระ-ยด","คิดร้ายต่อผู้มีคุณ ไม่ซื่อสัตย์","ส → ร","ราชทัณฑ์เนรเทศ",["ทุสยศ","ทุยศ","ทรสยศ"]],
+["C25","สังคม","สํ","คม","nik","สัง-คม","การไปร่วมกัน หมู่คน","ํ → ง","พันธนาการหมู่ชน",["สํคม","สมคม","สันคม"]],
+["C26","สมุทัย","สํ","อุทัย","nik","สะ-มุ-ไท","เหตุให้เกิด ต้นเหตุ","ํ → ม","ผนึกต้นกำเนิด",["สังอุทัย","สํอุทัย","สันอุทัย"]],
+["C27","สังขาร","สํ","ขาร","nik","สัง-ขาน","สิ่งที่ปรุงแต่งขึ้น ร่างกาย","ํ → ง","วัฏจักรแห่งพันธนาการ",["สํขาร","สมขาร","สันขาร"]],
+["C28","สัญจร","สํ","จร","nik","สัน-จอน","การเดินทางไปมา","ํ → ญ","เส้นทางต้องห้าม",["สํจร","สังจร","สมจร"]],
+["C29","สมาคม","สํ","อาคม","nik","สะ-มา-คม","การมาร่วมกัน กลุ่มคนที่รวมกัน","ํ → ม","วงล้อมพิทักษ์พันธนาการ",["สังอาคม","สํอาคม","สันอาคม"]],
+["C30","สังหาร","สํ","หาร","nik","สัง-หาน","การฆ่า การทำลาย","ํ → ง","มหาผนึกพิฆาต",["สํหาร","สมหาร","สันหาร"]]
+];
+const CARDS=CARD_RAW.map(([id,w,a,b,mg,rd,mean,chg,fx,wr])=>({id,w,r:[a,b],mg,rd,mean,chg,fx,wr,img:`${BASE}assets/extra/${id}.jpg`,t:mg?"sandhi":"samas"}));
+const CBYID=Object.fromEntries(CARDS.map(c=>[c.id,c]));
+const TYPEN={samas:"คำสมาส",vowel:"สระสนธิ",cons:"พยัญชนะสนธิ",nik:"นิคหิตสนธิ"};
+const kindOf=c=>c.mg||"samas";
+function explain(c){
+  if(!c.mg)return`คำสมาส: ${c.r[0]} + ${c.r[1]} ต่อกันโดยไม่เปลี่ยนรูป แปลจากหลังไปหน้า → ${c.mean}`;
+  const how={vowel:`สระท้ายคำหน้ากับสระหน้าคำหลังกลมกลืนกัน (${c.chg})`,cons:`เสียง ส ท้ายคำหน้าเปลี่ยนเป็น ร (${c.chg})`,nik:`นิคหิตท้ายคำหน้าเปลี่ยนตามเสียงที่ตามมา (${c.chg})`}[c.mg];
+  return`คำสนธิ (${TYPEN[c.mg]}): ${c.r[0]} + ${c.r[1]} ${how} → ${c.w}`}
+
+const STAGES=[
+ {k:"samas",n:"ด่าน 1 · ห้องคำสมาส",d:"นำรากศัพท์มาต่อกันตรง ๆ ไม่ต้องใช้เวท",ids:CARDS.filter(c=>!c.mg).map(c=>c.id),ic:"🧪"},
+ {k:"vowel",n:"ด่าน 2 · ห้องสระสนธิ",d:"สระท้ายคำหน้า + สระหน้าคำหลัง กลมกลืนเป็นเสียงใหม่",ids:CARDS.filter(c=>c.mg==="vowel").map(c=>c.id),ic:"💧"},
+ {k:"cons",n:"ด่าน 3 · ห้องพยัญชนะสนธิ",d:"ส ท้ายคำหน้าแปลงเป็น ร เช่น นิสฺ → นิร",ids:CARDS.filter(c=>c.mg==="cons").map(c=>c.id),ic:"🔥"},
+ {k:"nik",n:"ด่าน 4 · ห้องนิคหิตสนธิ",d:"นิคหิต (ํ) แปลงเป็น ง ญ ม ตามเสียงที่ตามมา",ids:CARDS.filter(c=>c.mg==="nik").map(c=>c.id),ic:"🌙"},
+ {k:"mix",n:"ด่านบอส · เตาหลอมรวมพลัง",d:"สุ่มทุกชนิด 10 ข้อ ไม่บอกชนิดคำ มีเวลาจำกัด",ids:CARDS.map(c=>c.id),pick:10,timer:40,boss:1,ic:"👑"}
+];
+
+/* =========================================================
+   2) บันทึกความคืบหน้า
+   ========================================================= */
+const SKEY="fusion_lab_v1";
+let SV={coll:{},stars:{},name:""};
+try{const s=JSON.parse(localStorage.getItem(SKEY));if(s&&s.coll)SV=Object.assign(SV,s)}catch(e){}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify(SV))}catch(e){}}
+
+/* =========================================================
+   3) เสียง
+   ========================================================= */
+let AC=null,MUTE=false;try{MUTE=localStorage.getItem("fusion_lab_mute")==="1"}catch(e){}
+function ac(){AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}
+function tn(f,t,d,v,type="triangle",to){const a=ac(),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}
+function sfx(k){if(MUTE)return;try{const t=ac().currentTime;
+  if(k==="tap")tn(660,t,.08,.08,"square");
+  if(k==="back")tn(420,t,.08,.07,"square");
+  if(k==="fuse"){tn(180,t,.7,.18,"sawtooth",900);tn(360,t+.1,.6,.1,"triangle",1500)}
+  if(k==="ok")[523,659,784,1046].forEach((f,i)=>tn(f,t+i*.08,.25,.14));
+  if(k==="bad"){tn(220,t,.18,.16,"square",150);tn(160,t+.15,.3,.16,"square",90)}
+  if(k==="card")[784,988,1175,1568].forEach((f,i)=>tn(f,t+i*.07,.4,.12,"triangle"));
+  if(k==="win")[523,659,784,1046,784,1046,1318].forEach((f,i)=>tn(f,t+i*.11,.35,.14,"square"));
+  if(k==="tick")tn(1200,t,.04,.05,"square");
+  if(k==="trap"){tn(900,t,.5,.12,"sine",200);tn(300,t+.2,.4,.1,"square",600)}
+}catch(e){}}
+const muteBtn=document.getElementById("mute");
+function renderMute(){muteBtn.textContent=MUTE?"🔇":"🔊"}renderMute();
+muteBtn.onclick=()=>{MUTE=!MUTE;try{localStorage.setItem("fusion_lab_mute",MUTE?"1":"0")}catch(e){}renderMute()};
+
+/* =========================================================
+   4) ตัวช่วยหน้าจอ
+   ========================================================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function show(id){for(const s of document.querySelectorAll(".scr"))s.classList.toggle("hide",s.id!==id)}
+function imgHtml(src,alt){return`<img src="${src}" alt="${esc(alt)}" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">`}
+function rootCard(name,tag){const R=ROOTS[name];return`<span class="fb"><b>${esc(name)}</b><span>${esc(R?R.m:"")}</span></span>${imgHtml(R?R.img:"",name)}${tag?`<span class="tag">${tag}</span>`:""}`}
+function magicCard(k){const M=MAGIC[k];return`<span class="fb"><b style="font-size:1em">เวท</b><b>${M.n}</b></span>${imgHtml(M.img,M.n)}`}
+function bigCardHtml(c){return`<div class="bigcard"><div class="in"><div class="face"><div class="fb2">${esc(c.w)}</div></div><div class="back">FUSION</div></div></div>`}
+function setBigImg(c){const f=document.querySelector(".bigcard .face");if(!f)return;const im=new Image();im.onload=()=>{f.innerHTML="";f.appendChild(im)};im.src=c.img;im.alt=c.w}
+function dialog(html,cls=""){$("dlg").className="panel dlg "+cls;$("dlg").innerHTML=html;$("ov").classList.remove("hide")}
+function closeDlg(){$("ov").classList.add("hide")}
+function banner(txt,color){const b=document.createElement("div");b.className="panel banner";b.style.color=color||"var(--gold)";b.innerHTML=txt;document.body.appendChild(b);setTimeout(()=>b.remove(),2300)}
+function confetti(n=70){const cols=["#f3c969","#fff4dc","#ff9ad5","#7fd1ff","#4ee0a0"];for(let i=0;i<n;i++){const c=document.createElement("i");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.background=cols[i%cols.length];c.style.animationDuration=(1.8+Math.random()*1.8)+"s";c.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}}
+document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>{sfx("back");goHome()});
+for(const id of["duelLink1"])$(id).href=DUEL_URL;
+
+/* หน้าแรก: พัดการ์ด */
+(function fan(){const ids=["C12","C01","C21","C25","C24"];$("fan").innerHTML=ids.map((id,i)=>`<img src="${CBYID[id].img}" alt="" style="transform:rotate(${(i-2)*9}deg) translateY(${Math.abs(i-2)*6}px)" onerror="this.remove()">`).join("")})();
+function goHome(){stopTimer();G=null;show("home")}
+
+/* =========================================================
+   5) แผนที่ด่าน (โหมดเดี่ยว)
+   ========================================================= */
+const collN=()=>Object.keys(SV.coll).length;
+const stageCleared=i=>(SV.stars[i]||0)>0;
+const coreCleared=()=>[0,1,2,3].every(stageCleared);
+function renderMap(){
+  $("collCount").textContent=`การ์ดที่หลอมได้ ${collN()}/${CARDS.length}`;
+  $("stages").innerHTML=STAGES.map((S,i)=>{const lock=S.boss&&!coreCleared(),have=S.ids.filter(id=>SV.coll[id]).length,st=SV.stars[i]||0;
+    return`<button class="panel stage ${lock?"locked":""}" data-st="${i}" ${lock?"disabled":""}><h3>${S.ic} ${S.n}</h3><p>${S.d}</p>
+      <p>${S.boss?"10 ข้อ · 40 วินาทีต่อข้อ":`การ์ด ${have}/${S.ids.length} ใบ`} · <span class="stars">${"★".repeat(st)}${"☆".repeat(3-st)}</span></p>
+      ${lock?"<p>🔒 ผ่านด่าน 1–4 ก่อน</p>":""}<div class="prog"><i style="width:${S.boss?(st?100:0):have/S.ids.length*100}%"></i></div></button>`}).join("");
+  $("stages").querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{sfx("tap");startSolo(+b.dataset.st)});
+  const ok=coreCleared();
+  $("gatebox").innerHTML=ok
+    ?`<div class="t"><b style="color:var(--gold);font-size:1.15em">🏅 ใบอนุญาตนักหลอมคำ พร้อมแล้ว!</b><br><small>ผ่านครบ 4 ห้องทดลองแล้ว ไปลองดวลจริงกับเพื่อนได้เลย</small></div><button class="btn" id="certBtn">ดูใบอนุญาต</button><a class="btn gold" href="${DUEL_URL}" target="_blank" rel="noopener" style="text-decoration:none">⚔ เข้าสนาม FUSION DUEL</a>`
+    :`<div class="t"><b style="color:var(--gold)">🚪 ประตูสู่สนาม FUSION DUEL</b><br><small>ผ่านด่าน 1–4 เพื่อรับใบอนุญาตนักหลอมคำ (ผ่านแล้ว ${[0,1,2,3].filter(stageCleared).length}/4 ด่าน)</small></div><a class="btn ghost" href="${DUEL_URL}" target="_blank" rel="noopener" style="text-decoration:none">แอบดูสนาม</a>`;
+  const cb=$("certBtn");if(cb)cb.onclick=showCert;
+}
+function showCert(){
+  dialog(`<div class="cert"><div class="logo" style="font-size:1.6rem">FUSION LAB</div><h2>ใบอนุญาตนักหลอมคำ</h2>
+   <p>ขอรับรองว่า</p><input id="certName" type="text" value="${esc(SV.name||"")}" placeholder="พิมพ์ชื่อ-ชั้น-เลขที่" style="font:inherit;font-size:1.3em;text-align:center;padding:.3em;border-radius:10px;border:1px solid var(--gold);background:#1a0b3a;color:#fff;width:min(420px,100%)">
+   <p>ผ่านการฝึกหลอมคำสมาส สระสนธิ พยัญชนะสนธิ และนิคหิตสนธิ<br>หลอมการ์ดสำเร็จ <b style="color:var(--gold)">${collN()}/${CARDS.length}</b> ใบ ${stageCleared(4)?"· <b style='color:var(--gold)'>ปราบบอสสำเร็จ 👑</b>":""}</p>
+   <p>มีสิทธิ์ลงสนาม <b>SAMAS CODEBREAKERS: FUSION DUEL</b></p>
+   <div class="acts"><button class="btn ghost" id="cClose">ปิด</button><a class="btn gold" href="${DUEL_URL}" target="_blank" rel="noopener" style="text-decoration:none">⚔ เข้าสนาม FUSION DUEL</a></div></div>`);
+  $("certName").oninput=e=>{SV.name=e.target.value.slice(0,60);save()};$("cClose").onclick=closeDlg;confetti(40)}
+
+/* =========================================================
+   6) เครื่องยนต์ด่าน: ทั้งโหมดเดี่ยวและโหมดทีมใช้ร่วมกัน
+   ========================================================= */
+let G=null,TM=null;
+function handFor(c,size){
+  const need=new Set(c.r);
+  // รากที่เคยจับคู่กับรากในโจทย์ (ทำให้หลอกได้แนบเนียน)
+  const partners=new Set();for(const o of CARDS)if(o!==c&&(o.r.includes(c.r[0])||o.r.includes(c.r[1])))o.r.forEach(n=>partners.add(n));
+  const pool1=shuffle([...partners].filter(n=>!need.has(n)&&ROOTS[n]));
+  const pool2=shuffle(Object.keys(ROOTS).filter(n=>!need.has(n)&&!partners.has(n)&&CARDS.some(o=>o.r.includes(n))));
+  const extra=[...pool1.slice(0,Math.ceil((size-2)/2)),...pool2].slice(0,size-2);
+  return shuffle([...c.r,...extra])}
+function newPuzzle(cid){const c=CBYID[cid];
+  G.target=c;G.hand=handFor(c,G.mode==="team"?8:6);G.slots=[null,null];G.mslot=null;G.step="mat";G.hint=0;G.tries=0;G.msg="";G.msgC="";
+  renderPlay();startTimer()}
+function startSolo(i){const S=STAGES[i];closeDlg();
+  let ids=S.pick?shuffle(S.ids).slice(0,S.pick):[...shuffle(S.ids.filter(id=>!SV.coll[id])),...shuffle(S.ids.filter(id=>SV.coll[id]))];
+  G={mode:"solo",si:i,S,queue:ids,qi:0,hearts:3,mistakes:0,showType:!S.boss,timer:S.timer||0};
+  $("play").classList.remove("team");$("tA").classList.add("hide");$("tB").classList.add("hide");
+  show("play");newPuzzle(ids[0])}
+
+/* ----- วาดจอเล่น ----- */
+function renderPlay(){
+  const c=G.target;
+  $("stName").textContent=G.mode==="team"?"โหมดหน้าห้อง":G.S.n;
+  $("hearts").textContent=G.mode==="solo"?"❤".repeat(G.hearts)+"♡".repeat(3-G.hearts):"";
+  $("roundNo").textContent=G.mode==="solo"?`ข้อ ${G.qi+1}/${G.queue.length}`:`รอบ ${TM.round}`;
+  $("clueLab").textContent=G.mode==="team"?`${TM.steal?"⚡ โอกาสขโมย! ":""}ตาของ ${TM.names[G.turn]} · หลอมคำที่มีความหมายว่า`:"โจทย์: หลอมคำที่มีความหมายว่า";
+  $("clueQ").textContent=`“${c.mean}”`;
+  $("clueT").innerHTML=G.showType?`<span class="chip ${c.t}">${TYPEN[kindOf(c)]}</span>`:`<span class="chip">ชนิดคำ: ปริศนา ❓</span>`;
+  renderAltar();renderHand();if(G.mode==="team")renderTeams()}
+function renderAltar(){const A=$("altar"),c=G.target;
+  if(G.step==="form"){
+    const opts=G.formOpts;
+    A.innerHTML=`<div style="text-align:center"><div style="color:#d9c8ff">วัตถุดิบถูกต้อง! ขั้นตรวจความรู้</div><div style="font-size:clamp(1.1rem,2.6vw,1.6rem);margin:.2em 0 .5em">${esc(c.r[0])} + ${esc(c.r[1])}${c.mg?` + เวท${TYPEN[c.mg]}`:""} = <b style="color:var(--gold)">?</b></div></div>
+      <div class="forms">${opts.map((w,i)=>`<button class="btn" data-f="${i}">${esc(w)}</button>`).join("")}</div><div class="fb-msg ${G.msgC}" id="msg">${G.msg}</div>`;
+    A.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>pickForm(+b.dataset.f,b));return}
+  const s=G.slots;
+  const slotH=(i)=>`<div class="slot" data-slot="${i}">${s[i]?`<button class="card" data-un="${i}">${rootCard(s[i])}</button>`:(i===0?"คำหน้า":"คำหลัง")}</div>`;
+  A.innerHTML=`<div class="row">${slotH(0)}<span class="plus">+</span>${slotH(1)}<span class="plus">+</span>
+     <div class="slot m" data-mslot>${G.mslot?`<button class="card magic" data-unm>${magicCard(G.mslot)}</button>`:"เวทสนธิ<br>(ถ้ามี)"}</div></div>
+     <div class="acts"><button class="btn gold" id="fuseBtn" ${s[0]&&s[1]?"":"disabled"}>⚗️ หลอม!</button>
+     <button class="btn ghost" id="hintBtn">💡 คำใบ้</button><button class="btn ghost" id="clrBtn">ล้างแท่น</button>
+     ${G.mode==="team"?`<button class="btn ghost" id="skipBtn">หมดเวลา / ข้าม</button>`:""}</div>
+     <div class="fb-msg ${G.msgC}" id="msg">${G.msg}</div>`;
+  A.querySelectorAll("[data-un]").forEach(b=>b.onclick=()=>{sfx("back");G.slots[+b.dataset.un]=null;renderAltar();renderHand()});
+  const um=A.querySelector("[data-unm]");if(um)um.onclick=()=>{sfx("back");G.mslot=null;renderAltar();renderHand()};
+  $("fuseBtn").onclick=fuse;$("hintBtn").onclick=hint;$("clrBtn").onclick=()=>{G.slots=[null,null];G.mslot=null;renderAltar();renderHand()};
+  const sk=$("skipBtn");if(sk)sk.onclick=()=>teamFail("ข้ามข้อนี้")}
+function renderHand(){
+  const used=new Set(G.slots.filter(Boolean));
+  $("hgrid").innerHTML=G.hand.map((n,i)=>`<button class="hc ${used.has(n)?"used":""}" data-h="${i}" aria-label="${esc(n)}"><span class="card">${rootCard(n)}</span><span class="cap">${esc(n)}</span></button>`).join("");
+  $("mgrid").innerHTML=MKEYS.map(k=>`<button class="hc m ${G.mslot===k?"used":""}" data-m="${k}" aria-label="เวท${MAGIC[k].n}"><span class="card magic">${magicCard(k)}</span><span class="cap">${MAGIC[k].n}</span></button>`).join("");
+  const lock=G.step!=="mat";
+  $("hgrid").querySelectorAll("[data-h]").forEach(b=>{b.disabled=lock;b.onclick=()=>{const n=G.hand[+b.dataset.h];const i=G.slots[0]?(G.slots[1]?-1:1):0;if(i<0){G.msg="แท่นหลอมเต็มแล้ว แตะการ์ดบนแท่นเพื่อเอาออกก่อน";G.msgC="bad";renderAltar();return}sfx("tap");G.slots[i]=n;G.msg="";renderAltar();renderHand()}});
+  $("mgrid").querySelectorAll("[data-m]").forEach(b=>{b.disabled=lock;b.onclick=()=>{sfx("tap");G.mslot=b.dataset.m;G.msg="";renderAltar();renderHand()}})}
+
+/* ----- คำใบ้ ----- */
+function hint(){const c=G.target;G.hint++;sfx("tap");
+  if(G.hint===1)G.msg=`💡 คำนี้ขึ้นต้นด้วยรากศัพท์ “${c.r[0]}”`;
+  else if(G.hint===2)G.msg=`💡 คำหลังคือ “${c.r[1]}”${G.showType?"":` · เป็น${TYPEN[kindOf(c)]}`}`;
+  else G.msg=`💡 ${c.mg?`ต้องใช้การ์ดเวท${TYPEN[c.mg]}`:"คำสมาสไม่ต้องใช้การ์ดเวท"}`;
+  G.msgC="";renderAltar()}
+
+/* ----- หลอม ----- */
+function fuse(){const c=G.target,[a,b]=G.slots,m=G.mslot;sfx("fuse");
+  const A=$("altar");A.classList.add("fusing");$("fuseBtn").disabled=true;
+  setTimeout(()=>{A.classList.remove("fusing");
+    let ok=a===c.r[0]&&b===c.r[1]&&(m||null)===(c.mg||null),why="";
+    if(!ok){
+      const other=CARDS.find(o=>o.r[0]===a&&o.r[1]===b&&(o.mg||null)===(m||null));
+      if(a===c.r[1]&&b===c.r[0])why=`ลำดับสลับกัน! คำนี้ต้องขึ้นต้นด้วย “${c.r[0]}”`;
+      else if(other)why=`หลอมได้ “${other.w}” (${other.mean}) แต่โจทย์ต้องการคำอื่น`;
+      else if(a===c.r[0]&&b===c.r[1]){
+        if(c.mg&&!m)why="วัตถุดิบถูกแล้ว แต่คำนี้เป็นคำสนธิ ต้องใช้การ์ดเวทสนธิด้วย";
+        else if(!c.mg&&m)why="คำสมาสไม่ต้องใช้การ์ดเวท เอาการ์ดเวทออก";
+        else why="วัตถุดิบถูกแล้ว แต่เลือกการ์ดเวทผิดชนิด";}
+      else if(c.r.includes(a)||c.r.includes(b))why="ถูกไป 1 ใบ อีกใบยังไม่ใช่";
+      else why="ยังไม่ใช่ ลองดูความหมายของรากศัพท์แต่ละใบอีกครั้ง";}
+    if(ok){sfx("ok");G.step="form";G.formOpts=shuffle([c.w,...c.wr]);G.msg="";G.msgC="";renderAltar();renderHand()}
+    else{sfx("bad");A.classList.add("shake");setTimeout(()=>A.classList.remove("shake"),420);G.msg="✗ "+why;G.msgC="bad";wrong()}
+  },720)}
+function pickForm(i,btn){const c=G.target,w=G.formOpts[i];
+  document.querySelectorAll("[data-f]").forEach(b=>{b.disabled=true;if(G.formOpts[+b.dataset.f]===c.w)b.classList.add("right")});
+  if(w===c.w){sfx("card");stopTimer();setTimeout(()=>success(),650)}
+  else{btn.classList.add("wrong");sfx("bad");G.msg=`✗ “${w}” ยังไม่ถูก คำที่ถูกคือ “${c.w}”`;G.msgC="bad";$("msg").className="fb-msg bad";$("msg").textContent=G.msg;
+    if(G.mode==="solo"){stopTimer();G.mistakes++;G.hearts--;$("hearts").textContent="❤".repeat(Math.max(0,G.hearts))+"♡".repeat(3-Math.max(0,G.hearts));
+      setTimeout(()=>{if(G.hearts<=0)stageFail();else{G.queue.push(c.id);nextPuzzle()}},1600)}
+    else{stopTimer();setTimeout(()=>teamFail("เลือกรูปคำผิด"),1500)}}}
+function wrong(){G.tries++;
+  if(G.mode==="solo"){G.mistakes++;G.hearts--;renderAltar();$("hearts").textContent="❤".repeat(Math.max(0,G.hearts))+"♡".repeat(3-Math.max(0,G.hearts));
+    if(G.hearts<=0)setTimeout(stageFail,1200)}
+  else{stopTimer();renderAltar();setTimeout(()=>teamFail(G.msg.replace(/^✗ /,"")),1500)}}
+
+/* ----- เปิดการ์ด ----- */
+function success(){const c=G.target,isNew=!SV.coll[c.id];
+  if(G.mode==="solo"){SV.coll[c.id]=1;save()}
+  dialog(`<div class="reveal">${bigCardHtml(c)}<div class="rinfo">
+      <div>${isNew&&G.mode==="solo"?'<span class="chip" style="border-color:#4ee0a0;color:#b8ffe0">✦ การ์ดใหม่!</span> ':""}<span class="chip ${c.t}">${TYPEN[kindOf(c)]}</span></div>
+      <h2>${esc(c.w)}</h2><div class="rd">อ่านว่า ${esc(c.rd)}</div>
+      <div class="eq">${esc(c.r[0])} + ${esc(c.r[1])}${c.mg?` + เวท${TYPEN[c.mg]}`:""} → <b style="color:var(--gold)">${esc(c.w)}</b><br><small>${esc(explain(c))}</small></div>
+      <div>ความหมาย: <b>${esc(c.mean)}</b></div>
+      <div class="fx" style="margin-top:.4em">✦ พลังในสนามดวล: ${esc(c.fx)}</div>
+      <div class="acts" style="justify-content:flex-start"><button class="btn gold" id="nxt">${G.mode==="team"?"รับการ์ดเข้าทีม ▶":"ต่อไป ▶"}</button></div></div></div>`);
+  setTimeout(()=>setBigImg(c),150);
+  $("nxt").onclick=()=>{closeDlg();if(G.mode==="solo")nextPuzzle();else teamWin(c)}}
+function nextPuzzle(){G.qi++;if(G.qi>=G.queue.length)return stageClear();newPuzzle(G.queue[G.qi])}
+function stageClear(){stopTimer();const st=G.mistakes===0?3:G.mistakes<=2?2:1;SV.stars[G.si]=Math.max(SV.stars[G.si]||0,st);save();sfx("win");confetti();
+  const allCore=coreCleared(),i=G.si;
+  dialog(`<div style="text-align:center"><div class="logo" style="font-size:2rem">STAGE CLEAR</div><h2 style="color:var(--gold);margin:.2em">${esc(G.S.n)}</h2>
+    <div class="stars" style="font-size:2.4rem">${"★".repeat(st)}${"☆".repeat(3-st)}</div><p>พลาด ${G.mistakes} ครั้ง · การ์ดที่หลอมได้ทั้งหมด ${collN()}/${CARDS.length}</p>
+    ${allCore?`<p style="color:var(--gold)">🏅 ผ่านครบ 4 ห้องทดลองแล้ว! รับใบอนุญาตนักหลอมคำได้ที่แผนที่ด่าน</p>`:""}
+    <div class="acts"><button class="btn ghost" id="again">เล่นด่านนี้อีกครั้ง</button><button class="btn gold" id="toMap">กลับแผนที่ด่าน</button>
+    ${allCore?`<a class="btn" href="${DUEL_URL}" target="_blank" rel="noopener" style="text-decoration:none">⚔ เข้าสนาม FUSION DUEL</a>`:""}</div></div>`);
+  $("again").onclick=()=>startSolo(i);$("toMap").onclick=()=>{closeDlg();openMap()}}
+function stageFail(){stopTimer();sfx("bad");const i=G.si;
+  dialog(`<div style="text-align:center"><h2 style="color:var(--bad)">เตาหลอมร้อนเกินไป! 💥</h2><p>หัวใจหมดแล้ว แต่การ์ดที่หลอมได้ยังเก็บไว้ในคลังครบ</p>
+    <div class="acts"><button class="btn gold" id="again">ลองใหม่</button><button class="btn ghost" id="toMap">กลับแผนที่ด่าน</button></div></div>`);
+  $("again").onclick=()=>startSolo(i);$("toMap").onclick=()=>{closeDlg();openMap()}}
+
+/* ----- ตัวจับเวลา ----- */
+let TI=null,TEND=0,TLEN=0;
+function startTimer(){stopTimer();const sec=G.mode==="team"?(TM.timer?(TM.steal?20:TM.nextShort[G.turn]?25:45):0):G.timer;
+  if(G.mode==="team"&&TM.nextShort[G.turn]&&!TM.steal)TM.nextShort[G.turn]=0;
+  $("timer").classList.toggle("hide",!sec);if(!sec)return;TLEN=sec;TEND=performance.now()+sec*1000;let lastS=99;
+  TI=setInterval(()=>{const left=(TEND-performance.now())/1000,i=$("timer").firstElementChild;i.style.width=Math.max(0,left/TLEN*100)+"%";$("timer").classList.toggle("warn",left<10);
+    if(left<5&&Math.ceil(left)!==lastS){lastS=Math.ceil(left);sfx("tick")}
+    if(left<=0){stopTimer();timeUp()}},200)}
+function stopTimer(){clearInterval(TI);TI=null}
+function timeUp(){sfx("bad");if(!G)return;
+  if(G.mode==="solo"){G.mistakes++;G.hearts--;closeDlg();banner("⏰ หมดเวลา!","var(--bad)");if(G.hearts<=0)return stageFail();G.queue.push(G.target.id);nextPuzzle()}
+  else teamFail("หมดเวลา")}
+
+/* =========================================================
+   7) โหมดทีม (หน้าห้อง)
+   ========================================================= */
+function openTeamSetup(){const tk=["samas","vowel","cons","nik"];
+  dialog(`<div class="setup"><h2 style="color:var(--gold);margin-top:0">🖥 โหมดหน้าห้อง · ทีม A ปะทะ ทีม B</h2>
+   <p class="sub" style="text-align:left">แบ่งห้องเป็น 2 ทีม ผลัดกันหลอมการ์ด ทีมที่อัญเชิญการ์ดครบ 4 ใบก่อนชนะ เหมือนกติกาในสนาม FUSION DUEL</p>
+   <div class="row2"><label>ชื่อทีม A <input type="text" id="nA" value="ทีม A"></label><label>ชื่อทีม B <input type="text" id="nB" value="ทีม B"></label></div>
+   <b>หัวข้อที่ใช้ออกโจทย์</b>${tk.map(k=>`<label><input type="checkbox" data-tk="${k}" checked> ${TYPEN[k]}</label>`).join("")}
+   <b>ตัวเลือกเพิ่มเติม</b>
+   <label><input type="checkbox" id="oTimer" checked> จับเวลา 45 วินาทีต่อตา (ขโมย 20 วินาที)</label>
+   <label><input type="checkbox" id="oType" checked> บอกชนิดคำในโจทย์ (ปิดไว้ = ยากขึ้น)</label>
+   <label><input type="checkbox" id="oTrap" checked> เปิดกล่องเวทปริศนา (สุ่มโบนัสหรือกับดักหลังหลอมสำเร็จ)</label>
+   <div class="acts"><button class="btn ghost" id="cancelT">ยกเลิก</button><button class="btn gold" id="startT">เริ่มการแข่งขัน ⚔</button></div></div>`);
+  $("cancelT").onclick=closeDlg;
+  $("startT").onclick=()=>{const kinds=[...document.querySelectorAll("[data-tk]")].filter(x=>x.checked).map(x=>x.dataset.tk);if(!kinds.length){alert("เลือกอย่างน้อย 1 หัวข้อ");return}
+    TM={names:[$("nA").value.trim()||"ทีม A",$("nB").value.trim()||"ทีม B"],zones:[[],[]],timer:$("oTimer").checked,trap:$("oTrap").checked,kinds,round:1,steal:0,nextShort:[0,0],deck:[]};
+    G={mode:"team",turn:0,showType:$("oType").checked};closeDlg();sfx("win");
+    $("play").classList.add("team");$("tA").classList.remove("hide");$("tB").classList.remove("hide");show("play");teamDraw()}}
+function teamDraw(){if(!TM.deck.length)TM.deck=shuffle(CARDS.filter(c=>TM.kinds.includes(kindOf(c))).map(c=>c.id));
+  const owned=new Set([...TM.zones[0],...TM.zones[1]]);let id=TM.deck.find(x=>!owned.has(x))||TM.deck[0];TM.deck=TM.deck.filter(x=>x!==id);
+  TM.steal=0;newPuzzle(id);banner(`ตาของ ${esc(TM.names[G.turn])}`,G.turn?"#ff9fb2":"#9cc4ff")}
+function renderTeams(){for(const t of[0,1]){const L="AB"[t];$("t"+L+"n").textContent=TM.names[t];$("t"+L+"s").textContent=`★ ${TM.zones[t].length}/4`;
+  $("t"+L+"z").innerHTML=[0,1,2,3].map(i=>{const id=TM.zones[t][i];return`<div class="zslot">${id?`<img src="${CBYID[id].img}" alt="${esc(CBYID[id].w)}" onerror="this.outerHTML='<div class=fb2>${esc(CBYID[id].w)}</div>'">`:""}</div>`}).join("");
+  $("t"+L).classList.toggle("turn",G.turn===t);$("t"+L+"t").textContent=G.turn===t?(TM.steal?"⚡ ขโมย!":"▶ ตานี้"):""}}
+function teamFail(why){stopTimer();closeDlg();
+  if(!TM.steal){const other=1-G.turn;sfx("trap");
+    dialog(`<div style="text-align:center"><h2 style="color:var(--bad)">✗ ${esc(why)}</h2><p style="font-size:1.2em">⚡ <b>${esc(TM.names[other])}</b> มีโอกาสขโมยข้อนี้!</p><div class="acts"><button class="btn gold" id="stl">ให้ ${esc(TM.names[other])} ขโมย</button><button class="btn ghost" id="nostl">ข้าม เฉลยแล้วไปตาต่อไป</button></div></div>`);
+    $("stl").onclick=()=>{closeDlg();TM.origin=G.turn;G.turn=other;TM.steal=1;const c=G.target;G.slots=[null,null];G.mslot=null;G.step="mat";G.msg="";G.msgC="";renderPlay();startTimer()};
+    $("nostl").onclick=()=>{closeDlg();revealAnswer(()=>{G.turn=1-G.turn;TM.round++;teamDraw()})}}
+  else{const back=1-TM.origin;sfx("bad");dialog(`<div style="text-align:center"><h2 style="color:var(--bad)">ขโมยไม่สำเร็จ!</h2><p>${esc(why)}</p><div class="acts"><button class="btn gold" id="ok2">ดูเฉลย</button></div></div>`);
+    $("ok2").onclick=()=>{closeDlg();revealAnswer(()=>{G.turn=back;TM.round++;teamDraw()})}}}
+function revealAnswer(cb){const c=G.target;dialog(`<div class="reveal">${bigCardHtml(c)}<div class="rinfo"><span class="chip ${c.t}">${TYPEN[kindOf(c)]}</span><h2>${esc(c.w)}</h2><div class="rd">อ่านว่า ${esc(c.rd)}</div><div class="eq">${esc(explain(c))}</div><div>ความหมาย: <b>${esc(c.mean)}</b></div><div class="acts" style="justify-content:flex-start"><button class="btn gold" id="nx">ไปตาต่อไป ▶</button></div></div></div>`);setTimeout(()=>setBigImg(c),150);$("nx").onclick=()=>{closeDlg();cb()}}
+function teamWin(c){const t=G.turn;TM.zones[t].push(c.id);renderTeams();
+  if(TM.zones[t].length>=4)return teamVictory(t);
+  const after=()=>{const next=TM.steal?1-TM.origin:1-t;G.turn=next;TM.round++;teamDraw()};
+  if(TM.trap&&Math.random()<.4)mysteryBox(t,after);else after()}
+const TRAPS=[
+ {n:"เวทเร่งพลัง",d:"ได้เล่นต่ออีก 1 ตา!",ic:"⚡",f:(t,go)=>{G.turn=t;TM.round++;teamDraw()}},
+ {n:"เวทขโมยคำ",d:"ขโมยการ์ดใบล่าสุดของอีกทีมมาเป็นของเรา",ic:"🪄",f:(t,go)=>{const o=1-t;if(TM.zones[o].length){TM.zones[t].push(TM.zones[o].pop());renderTeams();if(TM.zones[t].length>=4)return teamVictory(t)}else banner("อีกทีมยังไม่มีการ์ด เวทจึงไม่เกิดผล");go()}},
+ {n:"กับดักเร่งเวลา",d:"ตาหน้าของอีกทีมเหลือเวลาแค่ 25 วินาที",ic:"⏳",f:(t,go)=>{TM.nextShort[1-t]=1;go()}},
+ {n:"กล่องว่างเปล่า",d:"แป่ว… ไม่มีอะไรอยู่ในกล่องเลย 😆",ic:"📦",f:(t,go)=>go()},
+ {n:"ระเบิดย้อนกลับ",d:"โอ๊ะ! กล่องระเบิดใส่ทีมตัวเอง การ์ดใบล่าสุดกลับเข้ากองกลาง",ic:"💥",f:(t,go)=>{const id=TM.zones[t].pop();if(id)TM.deck.push(id);renderTeams();go()}}];
+function mysteryBox(t,go){sfx("trap");const w=[3,2,2,3,1],sum=w.reduce((a,b)=>a+b),r=Math.random()*sum;let acc=0,T=TRAPS[0];for(let i=0;i<TRAPS.length;i++){acc+=w[i];if(r<acc){T=TRAPS[i];break}}
+  dialog(`<div style="text-align:center"><div style="font-size:4rem">🎁</div><h2 style="color:var(--gold)">กล่องเวทปริศนา!</h2><p>${esc(TM.names[t])} ได้เปิดกล่อง…</p><div class="acts"><button class="btn gold" id="openBox">เปิดกล่อง!</button></div><div id="boxRes"></div></div>`);
+  $("openBox").onclick=()=>{sfx("card");$("openBox").remove();$("boxRes").innerHTML=`<div style="font-size:3.5rem">${T.ic}</div><h2 style="margin:.1em">${T.n}</h2><p style="font-size:1.2em">${T.d}</p><div class="acts"><button class="btn gold" id="boxGo">ตกลง ▶</button></div>`;
+    $("boxGo").onclick=()=>{closeDlg();T.f(t,go)}}}
+function teamVictory(t){stopTimer();sfx("win");confetti(120);
+  dialog(`<div style="text-align:center"><div class="logo" style="font-size:2.2rem">VICTORY</div><h2 style="color:var(--gold);font-size:2rem;margin:.2em">🏆 ${esc(TM.names[t])} ชนะ!</h2><p>อัญเชิญการ์ด Extra ครบ 4 ใบก่อน</p>
+   <div class="coll" style="max-width:520px;margin:0 auto">${TM.zones[t].map(id=>`<div class="it"><div class="im"><img src="${CBYID[id].img}" alt="" onerror="this.remove()"></div>${esc(CBYID[id].w)}</div>`).join("")}</div>
+   <p>${esc(TM.names[1-t])} ได้ ${TM.zones[1-t].length} ใบ · เล่นไป ${TM.round} รอบ</p>
+   <div class="acts"><button class="btn ghost" id="rematch">แข่งใหม่</button><button class="btn ghost" id="homeT">หน้าแรก</button><a class="btn gold" href="${DUEL_URL}" target="_blank" rel="noopener" style="text-decoration:none">⚔ ไปดวลต่อที่ FUSION DUEL</a></div></div>`);
+  $("rematch").onclick=()=>{closeDlg();openTeamSetup()};$("homeT").onclick=()=>{closeDlg();goHome()}}
+
+/* =========================================================
+   8) คลังการ์ด / วิธีเล่น / เมนู
+   ========================================================= */
+function openColl(){const grp=[["samas","คำสมาส"],["vowel","สระสนธิ"],["cons","พยัญชนะสนธิ"],["nik","นิคหิตสนธิ"]];
+  dialog(`<div style="display:flex;align-items:center;gap:.5em"><h2 style="color:var(--gold);margin:0;flex:1">📖 คลังการ์ด ${collN()}/${CARDS.length}</h2><button class="btn ghost" id="cc">ปิด</button></div>
+   ${grp.map(([k,n])=>`<h3 style="margin:.8em 0 .4em;color:#d9c8ff">${n}</h3><div class="coll">${CARDS.filter(c=>kindOf(c)===k).map(c=>SV.coll[c.id]
+     ?`<button class="it" data-cv="${c.id}" style="background:none;border:0;padding:0"><div class="im"><img src="${c.img}" alt="" loading="lazy" onerror="this.remove()"></div>${esc(c.w)}</button>`
+     :`<div class="it lock"><div class="im">?</div>???</div>`).join("")}</div>`).join("")}
+   <p class="sub">หลอมการ์ดสำเร็จในโหมดฝึกเดี่ยวเพื่อปลดล็อก</p>`);
+  $("cc").onclick=closeDlg;document.querySelectorAll("[data-cv]").forEach(b=>b.onclick=()=>{const c=CBYID[b.dataset.cv];
+    dialog(`<div class="reveal">${bigCardHtml(c)}<div class="rinfo"><span class="chip ${c.t}">${TYPEN[kindOf(c)]}</span><h2>${esc(c.w)}</h2><div class="rd">อ่านว่า ${esc(c.rd)}</div><div class="eq">${esc(explain(c))}</div><div>ความหมาย: <b>${esc(c.mean)}</b></div><div class="fx">✦ พลังในสนามดวล: ${esc(c.fx)}</div><div class="acts" style="justify-content:flex-start"><button class="btn ghost" id="bk">← กลับคลัง</button></div></div></div>`);setTimeout(()=>setBigImg(c),150);$("bk").onclick=openColl})}
+function openHow(){dialog(`<h2 style="color:var(--gold);margin-top:0">📜 วิธีเล่น</h2>
+  <ol style="line-height:1.75;padding-left:1.2em">
+   <li>อ่านโจทย์ <b>ความหมายของคำ</b> ที่ต้องการ</li>
+   <li>แตะการ์ดรากศัพท์ 2 ใบวางบนแท่นหลอม เรียง <b>คำหน้า → คำหลัง</b> ให้ถูก</li>
+   <li>ถ้าเป็นคำสนธิ ต้องวาง <b>การ์ดเวทสนธิ</b> ให้ตรงชนิดด้วย (สระ / พยัญชนะ / นิคหิต) คำสมาสไม่ต้องใช้เวท</li>
+   <li>กด <b>⚗️ หลอม!</b> ถ้าวัตถุดิบถูก จะเข้าสู่ <b>ขั้นตรวจความรู้</b> ต้องเลือกรูปคำที่ถูกต้อง</li>
+   <li>ตอบถูก การ์ด Extra จะถูกอัญเชิญออกมา พร้อมคำอ่าน ความหมาย และพลังที่ใช้ในสนามดวล</li></ol>
+  <p><b>โหมดฝึกเดี่ยว:</b> มีหัวใจ 3 ดวงต่อด่าน ผ่านด่าน 1–4 เพื่อรับใบอนุญาตนักหลอมคำ แล้วปลดล็อกด่านบอส</p>
+  <p><b>โหมดหน้าห้อง:</b> ทีม A และทีม B ผลัดกันหลอม ถ้าทีมไหนพลาด อีกทีมขโมยได้ ทีมที่ได้การ์ดครบ 4 ใบก่อนชนะ</p>
+  <p class="sub" style="text-align:left">ห้องทดลองนี้ใช้การ์ดชุดเดียวกับ <b>SAMAS CODEBREAKERS: FUSION DUEL</b> ขั้นตอน “เลือกวัตถุดิบ → ตรวจความรู้ → อัญเชิญ” ก็เหมือนในสนามดวลจริง ต่างกันตรงที่ห้องทดลองยังไม่มีการใช้พลังการ์ดโจมตีกัน</p>
+  <div class="acts"><button class="btn gold" id="hc">เข้าใจแล้ว</button></div>`);$("hc").onclick=closeDlg}
+function openMap(){renderMap();show("map")}
+$("goSolo").onclick=()=>{sfx("tap");openMap()};
+$("goTeam").onclick=()=>{sfx("tap");openTeamSetup()};
+$("goColl").onclick=()=>{sfx("tap");openColl()};
+$("goHow").onclick=()=>{sfx("tap");openHow()};
+$("quit").onclick=()=>{stopTimer();sfx("back");if(G&&G.mode==="solo")openMap();else goHome()};
+show("home");
+/*DBG*/
+</script>
+</body>
+</html>
