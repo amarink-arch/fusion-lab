@@ -390,8 +390,8 @@ function handFor(c,size){
   const need=new Set(c.r);
   // รากที่เคยจับคู่กับรากในโจทย์ (ทำให้หลอกได้แนบเนียน)
   const partners=new Set();for(const o of CARDS)if(o!==c&&(o.r.includes(c.r[0])||o.r.includes(c.r[1])))o.r.forEach(n=>partners.add(n));
-  const pool1=shuffle([...partners].filter(n=>!need.has(n)&&ROOTS[n]));
-  const pool2=shuffle(Object.keys(ROOTS).filter(n=>!need.has(n)&&!partners.has(n)&&CARDS.some(o=>o.r.includes(n))));
+  const ban=new Set(CARDS.filter(o=>o!==c&&o.mean.slice(0,14)===c.mean.slice(0,14)).flatMap(o=>o.r).filter(n=>!need.has(n)));const pool1=shuffle([...partners].filter(n=>!need.has(n)&&!ban.has(n)&&ROOTS[n]));
+  const pool2=shuffle(Object.keys(ROOTS).filter(n=>!need.has(n)&&!ban.has(n)&&!partners.has(n)&&CARDS.some(o=>o.r.includes(n))));
   const extra=[...pool1.slice(0,Math.ceil((size-2)/2)),...pool2].slice(0,size-2);
   return shuffle([...c.r,...extra])}
 function newPuzzle(cid){const c=CBYID[cid];
